@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0player1234"]
+
+[ext_resource type="Script" path="res://scripts/player_ship.gd" id="1_player"]
+
+[sub_resource type="Gradient" id="Gradient_trail"]
+colors = PackedColorArray(0.2, 0.9, 1, 1, 0.2, 0.5, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_trail"]
+gradient = SubResource("Gradient_trail")
+
+[node name="PlayerShip" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_player")
+collision_layer = 1
+collision_mask = 30
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -14, 5, 0, 8, 8, 0, 4, -8, 8, -5, 0)
+color = Color(0.2, 0.9, 1, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -14, 5, 0, 8, 8, 0, 4, -8, 8, -5, 0)
+
+[node name="EngineTrail" type="Line2D" parent="."]
+points = PackedVector2Array(0, 6, 0, 14)
+default_color = Color(0.2, 0.7, 1, 0.6)
+width = 3.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="ShieldVisual" type="Node2D" parent="."]
+visible = false
+
+[node name="ShieldCircle" type="Polygon2D" parent="ShieldVisual"]
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+color = Color(0.2, 0.6, 1, 0.3)
+
+[node name="MuzzleFlash" type="PointLight2D" parent="."]
+position = Vector2(0, -16)
+energy = 0.0
+color = Color(0.5, 0.9, 1, 1)
+height = 1.0
+
+[node name="ShootCooldown" type="Timer" parent="."]
+one_shot = true
+
+[node name="ShieldRechargeTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="WeaponManager" type="Marker2D" parent="."]
+position = Vector2(0, -16)

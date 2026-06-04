@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://pickup0001"]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_pickup"]
+
+[node name="Pickup" type="Area2D" groups=["pickups"]]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_pickup")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -8, 6, -2, 6, 4, 0, 8, -6, 4, -6, -2)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -8, 6, -2, 6, 4, 0, 8, -6, 4, -6, -2)
+
+[node name="Glow" type="PointLight2D" parent="."]
+energy = 0.8
+height = 1.0
+
+[node name="BobTimer" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true

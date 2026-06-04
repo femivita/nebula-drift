@@ -1,0 +1,221 @@
+[gd_scene load_steps=9 format=3 uid="uid://maingame001"]
+
+[ext_resource type="Script" path="res://scripts/star_system_spawner.gd" id="1_spawner"]
+[ext_resource type="PackedScene" uid="uid://b0player1234" path="res://scenes/player_ship.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://station001" path="res://scenes/station.tscn" id="3_station"]
+[ext_resource type="PackedScene" uid="uid://jumpgate01" path="res://scenes/jump_gate.tscn" id="4_gate"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="5_camera"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="6_hud"]
+[ext_resource type="Shader" path="res://shaders/nebula.gdshader" id="7_nebula"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nebula"]
+shader = ExtResource("7_nebula")
+shader_parameter/base_color = Vector3(0.1, 0.05, 0.3)
+shader_parameter/seed_offset = 0.0
+shader_parameter/time_scale = 0.05
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_spawner")
+
+[node name="NebulaBackground" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 2000.0
+offset_bottom = 2000.0
+material = SubResource("ShaderMaterial_nebula")
+
+[node name="PlayerShip" parent="." instance=ExtResource("2_player")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("5_camera")
+follow_target = NodePath("../PlayerShip")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Station" parent="." instance=ExtResource("3_station")]
+visible = false
+
+[node name="JumpGate" parent="." instance=ExtResource("4_gate")]
+visible = false
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 200.0
+
+[node name="StatusBars" type="VBoxContainer" parent="HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="HullBar" type="ProgressBar" parent="HUD/VBoxContainer/StatusBars"]
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+
+[node name="ShieldBar" type="ProgressBar" parent="HUD/VBoxContainer/StatusBars"]
+layout_mode = 2
+max_value = 50.0
+value = 50.0
+
+[node name="FuelBar" type="ProgressBar" parent="HUD/VBoxContainer/StatusBars"]
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+
+[node name="Resources" type="HBoxContainer" parent="HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="CreditsLabel" type="Label" parent="HUD/VBoxContainer/Resources"]
+layout_mode = 2
+text = "Credits: 0"
+
+[node name="ScrapLabel" type="Label" parent="HUD/VBoxContainer/Resources"]
+layout_mode = 2
+text = "Scrap: 0"
+
+[node name="ScoreLabel" type="Label" parent="HUD/VBoxContainer/Resources"]
+layout_mode = 2
+text = "Score: 0"
+
+[node name="SystemInfo" type="VBoxContainer" parent="HUD/VBoxContainer"]
+layout_mode = 2
+
+[node name="SystemLabel" type="Label" parent="HUD/VBoxContainer/SystemInfo"]
+layout_mode = 2
+text = "System: Unknown"
+
+[node name="FactionLabel" type="Label" parent="HUD/VBoxContainer/SystemInfo"]
+layout_mode = 2
+text = "Faction: Unknown"
+
+[node name="DifficultyLabel" type="Label" parent="HUD/VBoxContainer/SystemInfo"]
+layout_mode = 2
+text = "Difficulty: 1/5"
+
+[node name="EnemyCountLabel" type="Label" parent="HUD/VBoxContainer/SystemInfo"]
+layout_mode = 2
+text = "Enemies: 0"
+
+[node name="Minimap" type="Control" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -140.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="MinimapBg" type="ColorRect" parent="HUD/Minimap"]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 120.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="PlayerDot" type="ColorRect" parent="HUD/Minimap"]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+color = Color(0.2, 0.9, 1, 1)
+
+[node name="Enemies" type="Node2D" parent="HUD/Minimap"]
+
+[node name="Systems" type="Node2D" parent="HUD/Minimap"]
+
+[node name="PauseMenu" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Resume"
+
+[node name="QuitRunButton" type="Button" parent="HUD/PauseMenu/VBoxContainer"]
+layout_mode = 2
+text = "Quit Run"
+
+[node name="GalaxyMapPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/GalaxyMapPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85)
+
+[node name="Label" type="Label" parent="HUD/GalaxyMapPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 50.0
+grow_horizontal = 2
+text = "GALAXY MAP"
+horizontal_alignment = 1
+
+[node name="Systems" type="Node2D" parent="HUD/GalaxyMapPanel"]
+position = Vector2(490, 210)
+
+[node name="UpgradePanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

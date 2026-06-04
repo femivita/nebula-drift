@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://projectile0001"]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_proj"]
+
+[sub_resource type="Gradient" id="Gradient_proj"]
+colors = PackedColorArray(1, 1, 1, 1, 0.2, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_proj"]
+gradient = SubResource("Gradient_proj")
+width = 4
+height = 12
+fill = 1
+
+[node name="Projectile" type="Area2D" groups=["projectiles"]]
+collision_layer = 4
+collision_mask = 18
+script = ExtResource("1_proj")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -6, 2, 0, 0, 6, -2, 0)
+color = Color(0.2, 0.9, 1, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -6, 2, 0, 0, 6, -2, 0)
+
+[node name="Glow" type="PointLight2D" parent="."]
+energy = 0.5
+height = 1.0
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+one_shot = true

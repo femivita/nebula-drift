@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://jumpgate01"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gate"]
+radius = 40.0
+
+[node name="JumpGate" type="Area2D"]
+collision_layer = 16
+collision_mask = 1
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -25, 18, -10, 20, 10, 0, 25, -20, 10, -18, -10)
+color = Color(0.2, 1.0, 0.4, 0.8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gate")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -35.0
+offset_top = -45.0
+offset_right = 35.0
+offset_bottom = -25.0
+horizontal_alignment = 1
+text = "JUMP"
